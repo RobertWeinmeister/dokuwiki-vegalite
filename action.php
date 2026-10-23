@@ -84,6 +84,7 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
      * @param mixed $param Unused parameter.
      */
     public function load(Doku_Event $event, $param): void {
+        global $ACT;
          // only load Vega-Lite if it is needed
         if ('edit'!=$ACT  &&  !$this->pageIncludesVegaLite()) {
             return;
