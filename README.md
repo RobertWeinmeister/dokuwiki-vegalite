@@ -52,7 +52,7 @@ The width and height of the container of the diagram can be adjusted using
 
     <vegalite #width #height>
     
-where #width and #height can take any value supported by CSS, for example:
+where #width and #height can be `auto`, `0`, or a non-negative number followed by a CSS unit or `%`. Supported units are `px`, `em`, `rem`, `vw`, `vh`, `vmin`, `vmax`, `ch`, `ex`, `cm`, `mm`, `in`, `pt`, `pc`, and `q`. For example:
 
     <vegalite 100% 1cm>
 
@@ -71,11 +71,11 @@ No further configuration is required.
 
 You can choose which Vega/Vega-Lite/Vega-Embed versions you want to use:
 
-- The locally hosted versions (currently versions 6.4.0/6.5.0/7.3.0) or
+- The locally hosted versions (currently versions 6.4.0/6.5.0/7.4.0) or
 - the remotely hosted, currently available, latest version.
 
 ## License
 
 This project is licensed under the GNU General Public License v2.0. See the [LICENSE](LICENSE) file for details.
 
-Vega, Vega-Lite and Vega-Embed are licensed under the BSD 3-Clause "New" or "Revised" License. See the [LICENSE VEGA](LICENSE%20LICENSE%20VEGA), [LICENSE VEGA-LITE](LICENSE%20LICENSE%20VEGA-LITE) and [LICENSE VEGA-EMBED](LICENSE%20LICENSE%20VEGA-EMBED) file for details.
+Vega, Vega-Lite and Vega-Embed are licensed under the BSD 3-Clause "New" or "Revised" License. See the [LICENSE VEGA](LICENSE%20VEGA), [LICENSE VEGA-LITE](LICENSE%20VEGA-LITE) and [LICENSE VEGA-EMBED](LICENSE%20VEGA-EMBED) file for details.

@@ -17,7 +17,6 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
     /** @inheritDoc */
     public function register(Doku_Event_Handler $controller): void {
         $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', $this, 'load');
-        $controller->register_hook('AJAX_CALL_UNKNOWN', 'BEFORE', $this, 'handleAjaxRequest');
     }
 
     private function addLocalScript(Doku_Event $event): void {
