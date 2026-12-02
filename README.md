@@ -4,14 +4,14 @@ This is a plugin for [DokuWiki](https://www.dokuwiki.org/dokuwiki). It provides 
 
 1. [Installation](#installation)
 2. [Basic example](#basic-example)
-3. [Further Functionality](#further-functionality)
-4. [Configuration and Settings](#configuration-and-settings)
-5. [Known Problems](#known-problems)
+3. [Privacy and Data Handling](#privacy-and-data-handling)
+4. [Further Functionality](#further-functionality)
+5. [Configuration and Settings](#configuration-and-settings)
 6. [License](#license)
 
 ## Installation
 
-Install the plugin using the [Dokuwiki Plugin Manager](https://www.dokuwiki.org/plugin:plugin). Refer to [Plugins](https://www.dokuwiki.org/plugins|Plugins) on how to install plugins manually.
+Install the plugin using the [DokuWiki Plugin Manager](https://www.dokuwiki.org/plugin:plugin). Refer to [Plugins](https://www.dokuwiki.org/plugins) on how to install plugins manually.
 
 ⚠️ The plugin requires PHP 8.0+ to function properly.
 
@@ -50,7 +50,7 @@ Charts are rendered in your browser without sending data to a third party. The i
 
 ## Further Functionality
 
-### Size Adjustmens
+### Size Adjustments
 
 The width and height of the container of the diagram can be adjusted using
 
@@ -62,7 +62,7 @@ where #width and #height can take any value supported by CSS, for example:
 
 This needs to be used in conjunction with
 
-    "width": "container"
+    "width": "container",
     "height": "container"
 
 as part of the Vega-Lite data.
