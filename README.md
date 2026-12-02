@@ -58,7 +58,7 @@ The width and height of the container of the diagram can be adjusted using
 
     <vegalite #width #height>
     
-where #width and #height can be `auto`, `0`, or a non-negative number followed by a CSS unit or `%`. Supported units are `px`, `em`, `rem`, `vw`, `vh`, `vmin`, `vmax`, `ch`, `ex`, `cm`, `mm`, `in`, `pt`, `pc`, and `q`. For example:
+where #width and #height can take any value supported by CSS, for example:
 
     <vegalite 100% 1cm>
 
