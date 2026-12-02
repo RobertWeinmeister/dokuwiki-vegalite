@@ -102,6 +102,14 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
             'href'    => DOKU_BASE . "lib/plugins/vegalite/vegalite.css",
         ];
 
+        $i18n = json_encode([
+            'CLICK_TO_VIEW_ACTIONS' => $this->getLang('click_to_view_actions'),
+            'COMPILED_ACTION' => $this->getLang('compiled_action'),
+            'PNG_ACTION' => $this->getLang('png_action'),
+            'SOURCE_ACTION' => $this->getLang('source_action'),
+            'SVG_ACTION' => $this->getLang('svg_action'),
+        ], JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
         // Create the render function and call it when the page has loaded
         $event->data['script'][] = [
             'type'    => 'text/javascript',
@@ -120,7 +128,7 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
                                 editor: false
                             };
                         }
-                        await vegaEmbed('#'+id, spec, {actions: {editor: false}});
+                        await vegaEmbed('#'+id, spec, {actions: {editor: false}, i18n: $i18n});
                     }
                     window.vegalite_specs = {};
                 }
