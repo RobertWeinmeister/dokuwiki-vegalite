@@ -48,6 +48,8 @@ Vega-Lite supports multiple other graphs besides the shown bar chart, for more e
 
 Charts are rendered in your browser without sending data to a third party. The included JavaScript libraries are hosted locally by default. Charts therefore work without external requests. Specifications that reference external resources will still make requests to those resources.
 
+The Vega Editor action is disabled to prevent chart specifications and inline data from being sent to the external editor.
+
 ## Further Functionality
 
 ### Size Adjustments

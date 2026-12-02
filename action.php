@@ -112,7 +112,15 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
                 window.vegalite_render = async function() {  
                     for (id in vegalite_specs) {
                         const spec = vegalite_specs[id];
-                        await vegaEmbed('#'+id, spec);
+                        const embedOptions = spec.usermeta?.embedOptions;
+                        if (embedOptions && typeof embedOptions === 'object' && embedOptions.actions !== false) {
+                            const actions = embedOptions.actions;
+                            embedOptions.actions = {
+                                ...(actions && typeof actions === 'object' ? actions : {}),
+                                editor: false
+                            };
+                        }
+                        await vegaEmbed('#'+id, spec, {actions: {editor: false}});
                     }
                     window.vegalite_specs = {};
                 }
