@@ -4,14 +4,14 @@ This is a plugin for [DokuWiki](https://www.dokuwiki.org/dokuwiki). It provides 
 
 1. [Installation](#installation)
 2. [Basic example](#basic-example)
-3. [Further Functionality](#further-functionality)
-4. [Configuration and Settings](#configuration-and-settings)
-5. [Known Problems](#known-problems)
+3. [Privacy and Data Handling](#privacy-and-data-handling)
+4. [Further Functionality](#further-functionality)
+5. [Configuration and Settings](#configuration-and-settings)
 6. [License](#license)
 
 ## Installation
 
-Install the plugin using the [Dokuwiki Plugin Manager](https://www.dokuwiki.org/plugin:plugin). Refer to [Plugins](https://www.dokuwiki.org/plugins|Plugins) on how to install plugins manually.
+Install the plugin using the [DokuWiki Plugin Manager](https://www.dokuwiki.org/plugin:plugin). Refer to [Plugins](https://www.dokuwiki.org/plugins) on how to install plugins manually.
 
 ⚠️ The plugin requires PHP 8.0+ to function properly.
 
@@ -44,9 +44,15 @@ This will be rendered by the plugin and shown as:
 
 Vega-Lite supports multiple other graphs besides the shown bar chart, for more examples and details on the Vega-Lite syntax, see <https://vega.github.io/vega-lite/examples/>.
 
+## Privacy and Data Handling
+
+Charts are rendered in your browser without sending data to a third party. The included JavaScript libraries are hosted locally by default. Charts therefore work without external requests. Specifications that reference external resources will still make requests to those resources.
+
+The Vega Editor action is disabled to prevent chart specifications and inline data from being sent to the external editor.
+
 ## Further Functionality
 
-### Size Adjustmens
+### Size Adjustments
 
 The width and height of the container of the diagram can be adjusted using
 
@@ -58,7 +64,7 @@ where #width and #height can take any value supported by CSS, for example:
 
 This needs to be used in conjunction with
 
-    "width": "container"
+    "width": "container",
     "height": "container"
 
 as part of the Vega-Lite data.
@@ -71,11 +77,11 @@ No further configuration is required.
 
 You can choose which Vega/Vega-Lite/Vega-Embed versions you want to use:
 
-- The locally hosted versions (currently versions 6.4.0/6.5.0/7.3.0) or
+- The locally hosted versions (currently versions 6.4.0/6.5.0/7.4.0) or
 - the remotely hosted, currently available, latest version.
 
 ## License
 
 This project is licensed under the GNU General Public License v2.0. See the [LICENSE](LICENSE) file for details.
 
-Vega, Vega-Lite and Vega-Embed are licensed under the BSD 3-Clause "New" or "Revised" License. See the [LICENSE VEGA](LICENSE%20LICENSE%20VEGA), [LICENSE VEGA-LITE](LICENSE%20LICENSE%20VEGA-LITE) and [LICENSE VEGA-EMBED](LICENSE%20LICENSE%20VEGA-EMBED) file for details.
+Vega, Vega-Lite and Vega-Embed are licensed under the BSD 3-Clause "New" or "Revised" License. See the [LICENSE VEGA](LICENSE%20VEGA), [LICENSE VEGA-LITE](LICENSE%20VEGA-LITE) and [LICENSE VEGA-EMBED](LICENSE%20VEGA-EMBED) file for details.

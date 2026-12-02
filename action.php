@@ -17,7 +17,6 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
     /** @inheritDoc */
     public function register(Doku_Event_Handler $controller): void {
         $controller->register_hook('TPL_METAHEADER_OUTPUT', 'BEFORE', $this, 'load');
-        $controller->register_hook('AJAX_CALL_UNKNOWN', 'BEFORE', $this, 'handleAjaxRequest');
     }
 
     private function addLocalScript(Doku_Event $event): void {
@@ -84,6 +83,7 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
      * @param mixed $param Unused parameter.
      */
     public function load(Doku_Event $event, $param): void {
+        global $ACT;
          // only load Vega-Lite if it is needed
         if ('edit'!=$ACT  &&  !$this->pageIncludesVegaLite()) {
             return;
@@ -112,7 +112,15 @@ class action_plugin_vegalite extends \dokuwiki\Extension\ActionPlugin
                 window.vegalite_render = async function() {  
                     for (id in vegalite_specs) {
                         const spec = vegalite_specs[id];
-                        await vegaEmbed('#'+id, spec);
+                        const embedOptions = spec.usermeta?.embedOptions;
+                        if (embedOptions && typeof embedOptions === 'object' && embedOptions.actions !== false) {
+                            const actions = embedOptions.actions;
+                            embedOptions.actions = {
+                                ...(actions && typeof actions === 'object' ? actions : {}),
+                                editor: false
+                            };
+                        }
+                        await vegaEmbed('#'+id, spec, {actions: {editor: false}});
                     }
                     window.vegalite_specs = {};
                 }
