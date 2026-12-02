@@ -44,6 +44,10 @@ This will be rendered by the plugin and shown as:
 
 Vega-Lite supports multiple other graphs besides the shown bar chart, for more examples and details on the Vega-Lite syntax, see <https://vega.github.io/vega-lite/examples/>.
 
+## Privacy and Data Handling
+
+Charts are rendered in your browser without sending data to a third party. The included JavaScript libraries are hosted locally by default. Charts therefore work without external requests. Specifications that reference external resources will still make requests to those resources.
+
 ## Further Functionality
 
 ### Size Adjustmens
@@ -52,7 +56,7 @@ The width and height of the container of the diagram can be adjusted using
 
     <vegalite #width #height>
     
-where #width and #height can be `auto`, `0`, or a non-negative number followed by a CSS unit or `%`. Supported units are `px`, `em`, `rem`, `vw`, `vh`, `vmin`, `vmax`, `ch`, `ex`, `cm`, `mm`, `in`, `pt`, `pc`, and `q`. For example:
+where #width and #height can take any value supported by CSS, for example:
 
     <vegalite 100% 1cm>
 
