@@ -73,6 +73,8 @@ as part of the Vega-Lite data.
 
 No further configuration is required.
 
+The configuration labels and chart action menu are available in English, German, Spanish, and French, following the DokuWiki interface language. Other languages fall back to English. Chart content and number or date formatting are controlled by the Vega-Lite specification.
+
 ### Version and Location
 
 You can choose which Vega/Vega-Lite/Vega-Embed versions you want to use:
